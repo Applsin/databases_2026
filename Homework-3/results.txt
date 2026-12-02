@@ -1,0 +1,230 @@
+PostgreSQL 18.6 / demo-medium-en-20170815.sql
+Вывод автономного сервера PostgreSQL. Убраны приглашения и технические пометки о типах.
+1: section
+	----
+
+=== Q1. DISTINCT и GROUP BY ===
+	----
+	 1: QUERY PLAN
+	----
+	 1: QUERY PLAN = "Sort  (cost=1693.52..1695.30 rows=710 width=7) (actual time=19.254..19.277 rows=710.00 loops=1)"
+	----
+	 1: QUERY PLAN = "  Sort Key: flight_no"
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 25kB"
+	----
+	 1: QUERY PLAN = "  Buffers: shared read=832"
+	----
+	 1: QUERY PLAN = "  ->  HashAggregate  (cost=1652.80..1659.90 rows=710 width=7) (actual time=18.983..19.042 rows=710.00 loops=1)"
+	----
+	 1: QUERY PLAN = "        Group Key: flight_no"
+	----
+	 1: QUERY PLAN = "        Batches: 1  Memory Usage: 73kB"
+	----
+	 1: QUERY PLAN = "        Buffers: shared read=832"
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on flights  (cost=0.00..1488.64 rows=65664 width=7) (actual time=0.046..8.375 rows=65664.00 loops=1)"
+	----
+	 1: QUERY PLAN = "              Buffers: shared read=832"
+	----
+	 1: QUERY PLAN = "Planning:"
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=25 read=6"
+	----
+	 1: QUERY PLAN = "Planning Time: 1.552 ms"
+	----
+	 1: QUERY PLAN = "Execution Time: 19.342 ms"
+	----
+	 1: QUERY PLAN
+	----
+	 1: QUERY PLAN = "Sort  (cost=1693.52..1695.30 rows=710 width=7) (actual time=12.985..13.007 rows=710.00 loops=1)"
+	----
+	 1: QUERY PLAN = "  Sort Key: flight_no"
+	----
+	 1: QUERY PLAN = "  Sort Method: quicksort  Memory: 25kB"
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=832"
+	----
+	 1: QUERY PLAN = "  ->  HashAggregate  (cost=1652.80..1659.90 rows=710 width=7) (actual time=12.744..12.798 rows=710.00 loops=1)"
+	----
+	 1: QUERY PLAN = "        Group Key: flight_no"
+	----
+	 1: QUERY PLAN = "        Batches: 1  Memory Usage: 73kB"
+	----
+	 1: QUERY PLAN = "        Buffers: shared hit=832"
+	----
+	 1: QUERY PLAN = "        ->  Seq Scan on flights  (cost=0.00..1488.64 rows=65664 width=7) (actual time=0.008..2.645 rows=65664.00 loops=1)"
+	----
+	 1: QUERY PLAN = "              Buffers: shared hit=832"
+	----
+	 1: QUERY PLAN = "Planning:"
+	----
+	 1: QUERY PLAN = "  Buffers: shared hit=11"
+	----
+	 1: QUERY PLAN = "Planning Time: 0.090 ms"
+	----
+	 1: QUERY PLAN = "Execution Time: 13.046 ms"
+	----
+	 1: code
+	----
+	 1: code = "PG0001"
+	----
+	 1: code = "pg0001"
+	----
+	 1: section
+	----
+
+=== Q2. Выручка, билеты и уникальные пассажиры ===
+	----
+	 1: flight_id
+	 2: departure_airport
+	 3: revenue
+	 4: tickets_count
+	 5: passengers_count
+	----
+	 1: flight_id = "3"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "4"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "7"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "8"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "11"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "12"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "13"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "14"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "17"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: flight_id = "18"
+	 2: departure_airport = "DME"
+	 3: revenue = "0"
+	 4: tickets_count = "0"
+	 5: passengers_count = "0"
+	----
+	 1: revenue
+	 2: tickets_count
+	 3: passengers_count
+	----
+	 1: revenue = "7700"
+	 2: tickets_count = "2"
+	 3: passengers_count = "1"
+	----
+	 1: section
+	----
+
+=== Q3. Города без вылетов со статусом Cancelled ===
+	----
+	 1: city
+	----
+	 1: city = "Bratsk"
+	----
+	 1: not_in_result
+	 2: not_exists_result
+	----
+	 2: not_exists_result = "t"
+	----
+	 1: section
+	----
+
+=== Q4. Уникальные пассажиры с посадочным талоном ===
+	----
+	 1: passenger_id
+	----
+	 1: passenger_id = "0118 192865"
+	----
+	 1: passenger_id = "0630 169260"
+	----
+	 1: passenger_id = "0636 299679"
+	----
+	 1: passenger_id = "0660 599898"
+	----
+	 1: passenger_id = "0713 253288"
+	----
+	 1: passenger_id = "0852 657786"
+	----
+	 1: passenger_id = "1025 603861"
+	----
+	 1: passenger_id = "1067 901373"
+	----
+	 1: passenger_id = "1122 396846"
+	----
+	 1: passenger_id = "1236 750994"
+	----
+	 1: boarding_passes_without_ticket_flight
+	----
+	 1: boarding_passes_without_ticket_flight = "0"
+	----
+	 1: section
+	----
+
+=== Q5. DEFAULT для существующих и новых строк ===
+	----
+	 1: old_rows_default
+	----
+	 1: old_rows_default = "{f}"
+	----
+	 1: id
+	 2: is_delayed
+	----
+	 1: id = "1"
+	 2: is_delayed = "f"
+	----
+	 1: id = "2"
+	 2: is_delayed = "t"
+	----
+	 1: section
+	----
+
+=== Q6. AVG и COUNT ===
+	----
+	 1: avg_delay
+	 2: measured_departures
+	 3: count_aircraft_code
+	 4: count_all_flights
+	----
+	 1: avg_delay = "00:12:21.882553"
+	 2: measured_departures = "49316"
+	 3: count_aircraft_code = "65664"
+	 4: count_all_flights = "65664"
+	----
