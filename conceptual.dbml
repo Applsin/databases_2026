@@ -1,0 +1,42 @@
+Table User {
+  user_id    serial  [pk]
+  email      varchar
+  full_name  varchar
+  role       varchar
+  created_at timestamp
+}
+
+Table Course {
+  course_id  serial [pk]
+  title      varchar
+  price      decimal
+  teacher_id integer
+}
+
+Table Lesson {
+  lesson_id serial [pk]
+  course_id integer
+  title     varchar
+  order_num integer
+}
+
+Table Enrollment {
+  enrollment_id serial [pk]
+  user_id       integer
+  course_id     integer
+  status        varchar
+}
+
+Table Review {
+  review_id serial [pk]
+  user_id   integer
+  course_id integer
+  rating    integer
+}
+
+Ref: User.user_id       < Course.teacher_id
+Ref: Course.course_id   < Lesson.course_id
+Ref: User.user_id       < Enrollment.user_id
+Ref: Course.course_id   < Enrollment.course_id
+Ref: User.user_id       < Review.user_id
+Ref: Course.course_id   < Review.course_id
