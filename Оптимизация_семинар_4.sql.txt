@@ -1,0 +1,40 @@
+-- 1. Группировки и многоуровневые итоги (ROLLUP)
+SELECT EXTRACT(MONTH FROM book_date) AS month, SUM(total_amount) AS revenue
+FROM bookings
+WHERE book_date >= '2017-01-01' AND book_date < '2018-01-01'
+GROUP BY ROLLUP (EXTRACT(MONTH FROM book_date))
+HAVING SUM(total_amount) > 10000000000 OR EXTRACT(MONTH FROM book_date) IS NULL;
+
+-- 2. LEFT JOIN и условная агрегация (Правильный вариант)
+SELECT a.airport_code, a.airport_name, COUNT(f.flight_id) as arrived_flights
+FROM airports a
+LEFT JOIN flights f ON a.airport_code = f.arrival_airport AND f.status = 'Arrived'
+GROUP BY a.airport_code, a.airport_name;
+
+-- 3. Sargability (Оптимизация предикатов)
+SELECT * FROM flights 
+WHERE status = 'Arrived' 
+  AND actual_departure >= '2017-08-01' AND actual_departure < '2017-09-01'
+  AND actual_departure::date IN (
+      SELECT d::date FROM generate_series('2017-08-01'::date, '2017-08-31'::date, '1 day'::interval) d 
+      WHERE EXTRACT(DOW FROM d) IN (0, 6)
+  );
+
+-- 4. ANTI-JOIN (Оптимизация отрицания)
+SELECT f.flight_id, f.flight_no
+FROM flights f
+WHERE NOT EXISTS (
+    SELECT 1 FROM ticket_flights tf 
+    WHERE tf.flight_id = f.flight_id AND tf.fare_conditions = 'Business'
+);
+
+-- 5. Индексное сканирование (Index Only Scan)
+-- Шаг 1: До индекса
+EXPLAIN (ANALYZE, BUFFERS) SELECT status, COUNT(*) FROM flights GROUP BY status;
+
+-- Шаг 2: Создаем индекс
+CREATE INDEX idx_flights_status ON flights(status);
+VACUUM flights;
+
+-- Шаг 3: После индекса
+EXPLAIN (ANALYZE, BUFFERS) SELECT status, COUNT(*) FROM flights GROUP BY status;
